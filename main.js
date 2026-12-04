@@ -211,3 +211,116 @@ for(let i = 0; i < names.length; i++){
 console.log(`Names longer than 4 letters: ${count}`);
 
 
+console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+// Mini project : to do list p1
+
+let tasks = []; 
+let doneTasks = [];
+
+function addTask(task){
+    task = task.trim();
+    if(task.length === 0 || task === ""){
+        console.log("Task can`t be empty");
+    }
+    else if(tasks.includes(task)){
+        console.log("Task already exists");
+    }
+    else{ tasks.push(task)
+        console.log(`Added : ${task}`);
+    }
+}
+// addTask("breckfast")
+// addTask("study")
+// addTask("gym")
+// addTask("meeting")
+
+
+
+//  to do list p2
+
+
+function removeTask(index){
+        if(index < 1 || index > tasks.length){
+            console.log("Invalid task number");
+        }
+        else{ 
+            let real_index = index - 1; 
+            let removed = tasks.splice(real_index , 1)
+            console.log(`Removed : ${removed[0]}`);
+            
+        }
+}
+// removeTask(3)
+// removeTask(7)
+
+
+
+// to do list p3
+
+
+
+function completeTask(index){
+     if(index < 1 || index > tasks.length){
+            console.log("Invalid task number");
+        }
+        else {
+            let real_index = index - 1; 
+            let removed = tasks.splice(real_index , 1)
+            doneTasks.push(removed[0]);
+            console.log(`Completed: ${removed[0]}`);
+        }
+}
+// completeTask(2)
+// completeTask(5)
+
+
+
+// to do list p4
+
+
+function showTasks(){
+    console.log(` To Do (${tasks.length} )`);
+    if(tasks.length === 0){
+        console.log("No tasks");
+    }
+    else  for(let i = 0 ; i < tasks.length; i++){
+        console.log(`${i + 1 }. ${tasks[i]}`);
+    }
+
+    console.log(` Done (${doneTasks.length} )`);
+     if(doneTasks.length === 0){
+        console.log("No tasks");
+    }
+    else  for(let i = 0 ; i < doneTasks.length; i++){
+        console.log(`${i + 1 }. ${doneTasks[i]}`);
+    }
+}
+// showTasks()
+
+
+
+// to do list p5
+
+
+function clearDone(){
+    let count = doneTasks.length;
+    doneTasks.length = 0;
+    console.log(`Cleared ${count} done tasks`);
+}
+// clearDone()
+
+
+
+addTask("Buy milk");
+addTask("Study JS");
+addTask("Go to gym");
+addTask("Study JS");
+addTask("   ");
+
+completeTask(1); 
+removeTask(10); 
+
+showTasks();
+clearDone();
+showTasks();
