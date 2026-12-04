@@ -194,3 +194,20 @@ console.log(`All students (${allStudents(classA , classB).length}) : ${allStuden
 
 
 console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+// Sort Names
+let students = ["Omar", "Ahmed", "Sara", "Mona", "Karim"];
+let names = students.slice();
+console.log(`A to Z: ${names.sort()}`);
+console.log(`Z to A: ${names.reverse()}`);
+console.log(`Original: ${students.slice()}`);
+console.log(`First: ${names.sort()[0]} | Last: ${names.sort()[names.length - 1]}`);
+let count = 0;
+for(let i = 0; i < names.length; i++){
+    if(names[i].length > 4){
+       count ++;
+    }
+}
+console.log(`Names longer than 4 letters: ${count}`);
+
+
