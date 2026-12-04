@@ -73,3 +73,50 @@ console.log(Report);
 gradesReport(grades);
 
 console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+//  Reverse
+let numbers = [1, 2, 3, 4, 5];
+function reverseArray(arr){
+    let MyReverse = [];
+    for(let i = arr.length - 1; i >= 0 ; i--){
+        MyReverse.push(arr[i]) 
+    }
+  return `My reverse: ${MyReverse}`;
+}
+console.log(reverseArray(numbers));
+console.log(`Original after my function: ${numbers}`);
+console.log(numbers.reverse());
+console.log(`Original after reverse(): ${numbers}`);
+
+console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+// Remove Duplicates
+let number = [1, 2, 2, 3, 4, 4, 4, 5, 1];
+function removeDuplicates(arr){
+  let Unique = [];
+  for(let i = 0; i < arr.length; i++){
+    if(!Unique.includes(arr[i])){
+        Unique.push(arr[i]);
+    }
+  }
+  return `Unique: ${Unique} \n Removed: ${number.length - Unique.length} items`;
+}
+console.log(removeDuplicates(number));
+
+console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+// Playlist
+let playlist = [" Song A ", " Song B ", " Song C ", " Song D ", " Song E "];
+let newSongs = [" Song Y ", " Song Z "];
+let topThree = playlist.slice(0 , 3);
+console.log(`Top three: ${topThree.join( "| ")}`);
+let removed = playlist.indexOf(" Song C ");
+if(removed !== -1){
+    playlist.splice(removed , 1);
+}
+playlist.splice(1 , 0 , "Song x")
+let SongsCount = playlist.concat(newSongs.join(" | ")) ;
+console.log(`Final playlist: ${SongsCount.join(" | ")} \n Songs count: ${SongsCount.length}`);
+
+ console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+ 
