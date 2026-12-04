@@ -120,3 +120,77 @@ console.log(`Final playlist: ${SongsCount.join(" | ")} \n Songs count: ${SongsCo
 
  console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
  
+// Sentence Tools
+sentenceInfo("I love learning JavaScript");
+function sentenceInfo(sentence){
+    let word = sentence.split(" ");
+    let Longest = word[0];
+    for(let i = 0; i < word.length; i++){
+        if (word[i].length > Longest.length){
+            Longest = word[i];
+        }
+    }
+    console.log(`Words: ${word.length} 
+First: ${word[0]} | Last: ${word[word.length -1]} \n Longest word: ${Longest} \n Reversed: ${word.reverse().join(" ")}`);
+    
+}
+
+console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+// Palindrome Checker
+console.log(isPalindrome("level"));
+console.log(isPalindrome("Racecar"));
+console.log(isPalindrome("hello"));
+
+function isPalindrome(word){
+    let letter = word.split("").reverse().join("").toLowerCase();
+   if(letter === word.toLowerCase()){
+    return true;
+   }
+   return false;
+}
+
+console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+// Two Classes
+let classA = ["Ali", "Mona", "Omar", "Sara"];
+let classB = ["Sara", "Hassan", "Ali", "Nour"];
+
+function commonStudents(a , b){
+  let Common = [];
+  for(let i = 0; i < a.length ; i++){
+    if(b.includes(a[i])){
+        Common.push(a[i]); 
+    }
+  }
+  return Common;
+}
+console.log(`Common (${commonStudents(classA , classB).length} ): ${commonStudents(classA , classB).join(",")}`);
+
+function onlyIn(a , b){
+    let Only_in_A = [];
+    for(let i = 0; i < a.length; i++){
+        if(!b.includes(a[i])){
+           Only_in_A.push(a[i]);
+        }
+    }
+    return Only_in_A;
+}
+console.log(`Only in A (${onlyIn(classA , classB).length}) : ${onlyIn(classA , classB).join(",")}`);
+console.log(`Only in B (${onlyIn(classA , classB).length}) : ${onlyIn(classB , classA).join(",")}`);
+
+
+function allStudents(a , b){
+    let all = a.concat(b);
+    let All_students = [];
+    for(let i = 0; i < all.length; i++){
+        if (!All_students.includes(all[i])){
+             All_students.push(all[i]);
+        }
+    }
+    return All_students;
+}
+console.log(`All students (${allStudents(classA , classB).length}) : ${allStudents(classA , classB).join(",")}`);
+
+
+console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
